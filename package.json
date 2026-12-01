@@ -1,0 +1,16 @@
+{
+  "name": "space-explorer-dashboard",
+  "version": "1.0.0",
+  "description": "WDD 330 final project - NASA picture of the day and live ISS tracker",
+  "type": "module",
+  "scripts": {
+    "start": "vite",
+    "build": "vite build --emptyOutDir",
+    "preview": "vite preview"
+  },
+  "author": "Oluchukwu Ordiah",
+  "license": "ISC",
+  "devDependencies": {
+    "vite": "^5.4.7"
+  }
+}
