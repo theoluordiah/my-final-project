@@ -62,6 +62,8 @@ function toPicture(item, date, topic) {
     title: info.title,
     explanation: cleanText(info.description),
     url: pickImage(item.links),
+    // the full size picture, used in the full screen view
+    hdUrl: item.links.find((link) => link.rel === "canonical")?.href || pickImage(item.links),
     taken: info.date_created ? info.date_created.slice(0, 10) : "",
     credit,
   };
@@ -94,8 +96,10 @@ export default class PictureData {
     const index = Math.floor(day / topics.length) % items.length;
     const picture = toPicture(items[index], date, topic);
 
-    cache[date] = picture;
-    setLocalStorage(CACHE_KEY, cache);
+    // read the cache again, because other pictures may have been saved while we waited
+    const latestCache = getLocalStorage(CACHE_KEY) || {};
+    latestCache[date] = picture;
+    setLocalStorage(CACHE_KEY, latestCache);
     return picture;
   }
 }

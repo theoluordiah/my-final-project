@@ -9,14 +9,36 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Orbitron:wght@600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
     <link rel="stylesheet" href="../css/style.css" />
-    <script type="module" src="../js/page.js"></script>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script type="module" src="../js/iss.js"></script>
   </head>
   <body>
     <header id="main-header"></header>
     <main>
       <h1>ISS Tracker</h1>
-      <p class="coming-soon">Coming in week 6.</p>
+      <p class="page-intro">Where the International Space Station is right now. The map updates every 5 seconds.</p>
+
+      <div class="iss-layout">
+        <div id="map" class="iss-map" role="region" aria-label="Map showing the location of the ISS"></div>
+
+        <section class="iss-panel" aria-label="ISS details">
+          <h2>ISS now</h2>
+          <dl>
+            <div><dt>Latitude</dt><dd id="issLat">--</dd></div>
+            <div><dt>Longitude</dt><dd id="issLon">--</dd></div>
+            <div><dt>Altitude</dt><dd id="issAlt">--</dd></div>
+            <div><dt>Speed</dt><dd id="issSpeed">--</dd></div>
+            <div><dt>Sunlight</dt><dd id="issDay">--</dd></div>
+          </dl>
+          <label class="follow">
+            <input type="checkbox" id="followCheckbox" checked />
+            Keep the ISS in the middle of the map
+          </label>
+          <p id="issStatus" class="iss-status" aria-live="polite">Finding the ISS...</p>
+        </section>
+      </div>
     </main>
     <footer id="main-footer"></footer>
   </body>

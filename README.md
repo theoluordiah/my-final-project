@@ -16,5 +16,5 @@ WDD 330 final project. A website that shows NASA's Astronomy Picture of the Day 
 ## Progress
 
 - [x] Week 5: project setup, header/footer, picture of the day, date picker, next/previous
-- [ ] Week 6: ISS map, ISS info, gallery, random picture
-- [ ] Week 7: favorites, full screen view, final styling, testing
+- [x] Week 6: ISS map, ISS info, gallery, random picture
+- [x] Week 7: favorites, full screen view, final styling, testing
